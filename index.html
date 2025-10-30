@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="auth-page" class="auth-container">
+    <h1>🏋️‍♀️ Fitness Tracker</h1>
+    <div class="auth-box">
+      <h2 id="form-title">Login</h2>
+      <form id="auth-form">
+        <input type="text" id="username" placeholder="Username" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <p id="toggle-text">
+        Don't have an account? <a href="#" id="toggle-link">Sign Up</a>
+      </p>
+      <p id="auth-message"></p>
+    </div>
+  </div>
+
+  <div id="dashboard-page" class="dashboard-container hidden">
+    <header>
+      <h1 id="welcome">Welcome, User 👋</h1>
+      <nav>
+        <a href="#" id="show-form">Add Workout</a>
+        <a href="#" id="clear-data">Clear Data</a>
+        <a href="#" id="logout">Logout</a>
+      </nav>
+    </header>
+
+    <section class="summary-cards">
+      <div class="card">Total Workouts: <span id="total-workouts">0</span></div>
+      <div class="card">Total Duration: <span id="total-duration">0</span> mins</div>
+      <div class="card">Calories Burned: <span id="total-calories">0</span></div>
+      <div class="card">Goals Achieved: <span id="goals-achieved">0</span></div>
+    </section>
+
+    <section class="form-section hidden" id="workout-form-section">
+      <h2>Add New Workout</h2>
+      <form id="workout-form">
+        <input type="text" id="workout-name" placeholder="Workout name" required />
+        <input type="number" id="workout-duration" placeholder="Duration (mins)" required />
+        <input type="number" id="workout-calories" placeholder="Calories burned" required />
+        <button type="submit">Add Workout</button>
+      </form>
+    </section>
+
+    <section class="charts-section">
+      <h2>Progress Overview</h2>
+      <canvas id="workoutChart"></canvas>
+    </section>
+
+    <section class="history-section">
+      <h2>Workout History</h2>
+      <ul id="workout-history"></ul>
+    </section>
+  </div>
+</body>
+</html>
+
+
